@@ -1,5 +1,7 @@
 package es.upm.grise.profundizacion.cruiseControl;
 
+import es.upm.grise.profundizacion.cruiseControl.IncorrectSpeedSetException;
+import es.upm.grise.profundizacion.cruiseControl.SpeedSetAboveSpeedLimitException;
 public class CruiseControl {
 	
 	@SuppressWarnings("unused")
@@ -19,8 +21,14 @@ public class CruiseControl {
 	/*
 	 * Method to code
 	 */
-	public void setSpeedSet(int speedSet) {
-		
+	public void setSpeedSet(int speedSet) throws IncorrectSpeedSetException, SpeedSetAboveSpeedLimitException{
+		if(speedSet <= 0){
+			throw new IncorrectSpeedSetException();
+		}
+		if(this.speedLimit != null && speedSet > this.speedLimit){
+			throw new SpeedSetAboveSpeedLimitException();
+		}
+		this.speedSet = speedSet;
 	}
 
 	/*
