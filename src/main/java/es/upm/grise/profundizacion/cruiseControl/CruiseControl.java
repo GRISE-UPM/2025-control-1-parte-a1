@@ -13,6 +13,8 @@ public class CruiseControl {
 	public CruiseControl(Speedometer speedometer) {
 		
 		this.speedometer = speedometer;
+		this.speedSet = null;
+		this.speedLimit = null;
 
 	}
 	
@@ -20,7 +22,11 @@ public class CruiseControl {
 	 * Method to code
 	 */
 	public void setSpeedSet(int speedSet) {
-		
+		if (speedSet < 0) throw new IncorrectSpeedSetException();
+		if (speedLimit != null && speedSet > speedLimit){
+			throw new SpeedSetAboveSpeedLimitException();
+		}
+		this.speedSet = speedSet;
 	}
 
 	/*
